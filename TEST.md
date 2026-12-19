@@ -175,3 +175,16 @@ _Not run yet._ Fill in section C's blanks here.
 - Measured RAM on Railway (idle, fresh): Plane ~790 MB, Postgres ~130 MB, Redis ~27 MB → ~0.95 GB ≈ $9–10/month RAM.
 - Note: Railway's default Redis database service was used (not the custom start command with `maxmemory`); works fine, the custom command is optional hardening.
 - Not tested on Railway (passed locally): admin setup, workspace/project/issue, presigned upload from a browser.
+
+## 2026-12-20: deep test on Railway (fresh marketplace deploy, plane-ce)
+
+Closes the earlier "not tested on Railway" gap. Test account: throwaway email + generated password (user approved),
+done over the HTTP API (CSRF + session cookie), test project deleted afterwards.
+
+- Plane, Postgres, Redis SUCCESS; `/api/instances/` 200 after the build.
+- Instance admin sign-up (`/api/instances/admins/sign-up/`) -> 302 to `/god-mode/general/`. Sign-in -> 302, `/api/users/me/` OK.
+- Workspace, project and work item created (201).
+- Attachment 3 MB: presigned POST straight to the Railway bucket (`<bucket>.t3.storageapi.dev`) 200 with
+  `Access-Control-Allow-Origin: <plane domain>`; confirm 204; download 302 -> presigned GET, content identical.
+- Redeploy of Plane: work item and attachment still there, content identical.
+- Logs: only 502s from the proxy while the API was still starting (before migrations finished). PASS

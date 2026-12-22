@@ -10,7 +10,9 @@ no MinIO, no separate web/admin/space/worker/beat containers.
 > contributors: <https://github.com/makeplane/plane>. This repository only
 > holds deployment glue (MIT, see [LICENSE](LICENSE)).
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/plane-ce)
+> **Note (Dec 2026):** this template is currently **not listed** on the Railway marketplace (the account has a
+> 5-template limit). Everything here still works: create the services by hand from this README, or open an
+> issue if you want it back.
 
 | | |
 |---|---|
